@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ریکی | آزمون خودشناسی هفت چاکرا</title>
+<style>
+:root{--bg:#0e211c;--card:#17342b;--gold:#d8b76a;--cream:#f5f0e4;--muted:#c9d2c9;--line:#355548}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#244638 0,#0e211c 58%);color:var(--cream);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+main{max-width:780px;margin:0 auto;padding:24px 16px 50px}
+header{text-align:center;padding:28px 12px 18px}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:74px;height:74px;border:1px solid var(--gold);border-radius:50%;font-size:34px;color:var(--gold);margin-bottom:8px}
+h1{font-size:27px;margin:5px 0;color:var(--gold)}
+.subtitle{color:var(--muted);margin:0}
+.card{background:rgba(23,52,43,.94);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 35px #0002}
+.notice{font-size:13px;color:var(--muted);background:#10271f;border-right:3px solid var(--gold);padding:12px 14px;border-radius:8px}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:11px;padding:12px 20px;background:var(--gold);color:#17251d;font-weight:bold;font-size:15px}
+button.secondary{background:transparent;color:var(--cream);border:1px solid var(--gold)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+.progress{height:8px;background:#29483b;border-radius:20px;overflow:hidden;margin:12px 0 18px}
+.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+h2{font-size:20px;color:var(--gold);margin:0 0 8px}
+.question{font-size:19px;margin:18px 0}
+.options{display:grid;gap:9px}
+.option{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.option:has(input:checked){border-color:var(--gold);background:#254738}
+.option input{accent-color:var(--gold);width:18px;height:18px}
+.hidden{display:none!important}
+.result-row{margin:16px 0}
+.result-head{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.bar{height:10px;background:#29483b;border-radius:20px;overflow:hidden;margin:6px 0}
+.bar span{display:block;height:100%;background:var(--gold);border-radius:20px}
+.small{font-size:12px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+@media(max-width:480px){h1{font-size:23px}.card{padding:17px}.question{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">✧</div>
+<h1>ریکی | REIKI</h1>
+<p class="subtitle">آزمون خودشناسی و تأمل درباره هفت چاکرا</p>
+</header>
+
+<section class="card" id="intro">
+<h2>به سفر درون خوش آمدید</h2>
+<p>به ۳۵ عبارت زیر بر اساس تجربه و احساس خود در روزهای اخیر پاسخ دهید. پاسخ درست یا غلطی وجود ندارد؛ با صداقت و بدون عجله انتخاب کنید.</p>
+<div class="notice">این پرسش‌نامه صرفاً ابزاری برای خوداندیشی و سرگرمی معنوی است. امتیازها وضعیت واقعی انرژی بدن، چاکراها یا سلامت روان و جسم را تشخیص نمی‌دهند و جایگزین ارزیابی متخصص نیستند.</div>
+<p class="small">زمان تقریبی: ۵ تا ۷ دقیقه · پاسخ‌ها در این صفحه محاسبه می‌شوند و به سرور ارسال نمی‌شوند.</p>
+<button id="start">شروع آزمون</button>
+</section>
+
+<section class="card hidden" id="quiz">
+<div class="meta"><span id="sectionName"></span><span id="counter"></span></div>
+<div class="progress"><span id="progressFill"></span></div>
+<h2 id="chakraTitle"></h2>
+<p class="question" id="questionText"></p>
+<div class="options" id="options"></div>
+<div class="actions">
+<button class="secondary" id="prev">قبلی</button>
+<button id="next" disabled>بعدی</button>
+</div>
+</section>
+
+<section class="card hidden" id="results">
+<h2>گزارش خودشناسی شما</h2>
+<p>این نمودار فقط خلاصه پاسخ‌های شما به این پرسش‌نامه است و اندازه‌گیری علمی یا تشخیص وضعیت انرژی نیست.</p>
+<div id="scores"></div>
+<div class="notice">برای تأمل بیشتر، می‌توانید روی بخشی که امتیاز پایین‌تری دارد مکث کنید و بنویسید چه تجربه‌ها یا شرایطی ممکن است بر پاسخ‌هایتان اثر گذاشته باشد. امتیاز پایین به معنی وجود انسداد یا مشکل پزشکی نیست.</div>
+<div class="actions"><button class="secondary" id="restart">انجام دوباره آزمون</button><button id="print">چاپ / ذخیره گزارش</button></div>
+</section>
+<footer>ریکی | REIKI · آزمون خودشناسی معنوی</footer>
+</main>
+<script>
+const sections = [
+{name:"چاکرای ریشه",desc:"امنیت، ثبات و ارتباط با زندگی روزمره",qs:[
+"در زندگی روزمره، احساس امنیت و ثبات نسبی دارم.",
+"برای نیازهای پایه و مسئولیت‌های روزانه‌ام برنامه‌ای قابل اجرا دارم.",
+"وقتی شرایط تغییر می‌کند، می‌توانم قدم‌به‌قدم خودم را با آن وفق بدهم.",
+"در محیطی که زندگی می‌کنم، معمولاً احساس تعلق و راحتی دارم.",
+"برای مراقبت از خودم و رسیدگی به نیازهایم وقت می‌گذارم."
+]},
+{name:"چاکرای خاجی",desc:"احساسات، لذت سالم و خلاقیت",qs:[
+"می‌توانم احساساتم را تشخیص بدهم و برایشان نام پیدا کنم.",
+"برای فعالیت‌های خلاقانه یا سرگرمی‌های مورد علاقه‌ام وقت دارم.",
+"از تجربه کردن فعالیت‌های تازه، در حدی که برایم امن و مناسب است، استقبال می‌کنم.",
+"می‌توانم احساساتم را بدون قضاوت شدید درباره خودم بپذیرم.",
+"در برنامه روزانه‌ام زمانی برای استراحت و لذت‌های ساده دارم."
+]},
+{name:"چاکرای شبکه خورشیدی",desc:"اعتمادبه‌نفس، انتخاب و اراده",qs:[
+"در تصمیم‌های مربوط به زندگی خودم، به قضاوت و توانایی‌ام اعتماد دارم.",
+"می‌توانم برای هدف‌هایم قدم‌های کوچک و مشخص بردارم.",
+"وقتی لازم باشد، محترمانه حد و مرزهایم را بیان می‌کنم.",
+"پس از اشتباه، می‌توانم دوباره تلاش کنم و از تجربه‌ام یاد بگیرم.",
+"موفقیت‌ها و توانایی‌های خودم را به رسمیت می‌شناسم."
+]},
+{name:"چاکرای قلب",desc:"مهربانی، پذیرش و ارتباط",qs:[
+"با خودم با مهربانی و احترام رفتار می‌کنم.",
+"می‌توانم محبت و حمایت دیگران را بپذیرم.",
+"در روابط مهم زندگی‌ام، تا حد امکان به احساسات و نیازهای دوطرف توجه می‌کنم.",
+"وقتی ناراحت می‌شوم، راهی سالم برای رسیدگی به احساسم پیدا می‌کنم.",
+"می‌توانم بدون نادیده گرفتن مرزهای خودم، با دیگران همدلی کنم."
+]},
+{name:"چاکرای گلو",desc:"بیان، شنیدن و ارتباط روشن",qs:[
+"می‌توانم نظر واقعی‌ام را محترمانه بیان کنم.",
+"وقتی چیزی را متوجه نمی‌شوم، برای پرسیدن سؤال راحت هستم.",
+"می‌توانم خواسته‌ها و نیازهایم را روشن توضیح بدهم.",
+"در گفتگوها به دیگران گوش می‌دهم و برای فهمیدن منظورشان تلاش می‌کنم.",
+"اگر با موضوعی موافق نباشم، می‌توانم مخالفت خود را محترمانه مطرح کنم."
+]},
+{name:"چاکرای چشم سوم",desc:"توجه، بینش و شناخت خود",qs:[
+"برای شناخت افکار و الگوهای رفتاری خودم وقت می‌گذارم.",
+"پیش از تصمیم‌گیری مهم، اطلاعات و دیدگاه‌های مختلف را بررسی می‌کنم.",
+"می‌توانم میان واقعیت، برداشت شخصی و حدس خود تفاوت بگذارم.",
+"هنگام انجام کارها، معمولاً می‌توانم توجهم را دوباره به موضوع برگردانم.",
+"از نوشتن، تأمل یا روش‌های دیگری برای روشن‌تر شدن افکارم استفاده می‌کنم."
+]},
+{name:"چاکرای تاج",desc:"معنا، تأمل و ارتباط با ارزش‌ها",qs:[
+"در زندگی‌ام ارزش‌ها یا هدف‌هایی دارم که برایم معنا دارند.",
+"گاهی برای سکوت، تأمل یا مراقبه زمان کنار می‌گذارم.",
+"می‌توانم در لحظه‌های ساده زندگی، احساس قدردانی را تجربه کنم.",
+"به دیدگاه‌ها و باورهای متفاوت، با کنجکاوی و احترام نگاه می‌کنم.",
+"فعالیت‌هایی دارم که به من احساس معنا، پیوند یا آرامش می‌دهند."
+]}
+];
+const scale=["اصلاً در مورد من صدق نمی‌کند","کم","تا حدودی","زیاد","کاملاً در مورد من صدق می‌کند"];
+const all=sections.flatMap((s,si)=>s.qs.map((q,qi)=>({s:si,q:qi,text:q})));
+let index=0, answers=Array(all.length).fill(0);
+const $=id=>document.getElementById(id);
+$("start").onclick=()=>{$("intro").classList.add("hidden");$("quiz").classList.remove("hidden");render()};
+function render(){
+ const item=all[index], sec=sections[item.s];
+ $("sectionName").textContent=sec.desc;
+ $("counter").textContent=`سؤال ${index+1} از ${all.length}`;
+ $("progressFill").style.width=((index+1)/all.length*100)+"%";
+ $("chakraTitle").textContent=sec.name;
+ $("questionText").textContent=item.text;
+ $("options").innerHTML=scale.map((v,i)=>`<label class="option"><input type="radio" name="answer" value="${i+1}" ${answers[index]===i+1?"checked":""}><span>${i+1}. ${v}</span></label>`).join("");
+ document.querySelectorAll('input[name="answer"]').forEach(el=>el.addEventListener("change",e=>{answers[index]=Number(e.target.value);$("next").disabled=false;}));
+ $("prev").disabled=index===0;
+ $("next").textContent=index===all.length-1?"مشاهده نتیجه":"بعدی";
+ $("next").disabled=answers[index]===0;
+}
+$("prev").onclick=()=>{if(index>0){index--;render()}};
+$("next").onclick=()=>{if(index<all.length-1){index++;render()}else showResults()};
+function showResults(){
+ $("quiz").classList.add("hidden");$("results").classList.remove("hidden");
+ $("scores").innerHTML=sections.map((s,i)=>{
+  const sum=answers.slice(i*5,i*5+5).reduce((a,b)=>a+b,0), pct=Math.round((sum/25)*100);
+  let label=pct>=80?"در پاسخ‌های شما پررنگ‌تر":pct>=60?"در حد میانه":"نیازمند تأمل بیشتر";
+  return `<div class="result-row"><div class="result-head"><strong>${s.name}</strong><span>${sum} از ۲۵ · ${label}</span></div><div class="bar"><span style="width:${pct}%"></span></div><div class="small">${s.desc}</div></div>`;
+ }).join("");
+}
+$("restart").onclick=()=>{answers=Array(all.length).fill(0);index=0;$("results").classList.add("hidden");$("quiz").classList.remove("hidden");render()};
+$("print").onclick=()=>window.print();
+</script>
+</body>
+</html>
